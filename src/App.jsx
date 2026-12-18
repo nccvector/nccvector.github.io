@@ -3,6 +3,7 @@ import Arm from "./Arm";
 
 const github = "https://github.com/nccvector";
 const linkedin = "https://www.linkedin.com/in/faizan-ali-vector1911/";
+const replimap = "https://www.aai-innovations.com/replimap";
 const projects = [
   {
     theme: "Metrology",
@@ -18,10 +19,11 @@ const projects = [
   },
   {
     theme: "Computational geometry",
+    link: [replimap, "Explore RepliMap"],
     title: "From lane graphs to smooth paths",
     intro: "Two good road segments can still make a bad path where they meet.",
     body: [
-      "At AutoCanvas, I led development of a road editor and wrote the geometry engine in C#. Users could lay out a road, adjust its curves and generate lanes at offsets from the reference line.",
+      "At AutoCanvas, I led the team that built the OpenDRIVE road editor now known as RepliMap. I designed its architecture and wrote the geometry engine in C#. Users could lay out a road, adjust its curves and generate lanes at offsets from the reference line.",
       "At t2.auto, I encountered the same curves from the truck’s point of view. A small jump in heading or curvature at a lane boundary made the joined path difficult for the trajectory planner to follow.",
       "I searched the road graph for candidate routes and fit a natural cubic spline through the centerline points of each entire route. That let me enforce continuity across the joins. I also used cubic splines to generate lane changes.",
       "My C++ geometry library found a second use in traffic prediction. Projecting vehicles onto a curve let other engineers measure distances along and across the road.",
@@ -73,7 +75,7 @@ const roles = [
     "InclineAI / AutoCanvas",
     "Robotics Engineer & Map Editor Technical Lead",
     "I wrote search and landing software for a delivery drone. In our physical demo, the drone located a marker and used image feedback to stay centered as it descended.",
-    "When the team moved into autonomous driving, I worked on highway mapping and lane localization. I later led development of a commercial OpenDRIVE editor and wrote its geometry engine.",
+    "When the team moved into autonomous driving, I worked on highway mapping and lane localization. I later led development of the OpenDRIVE editor now known as RepliMap and wrote its geometry engine.",
   ],
 ];
 
@@ -267,6 +269,87 @@ function Work() {
   );
 }
 
+const photos = [
+  ["vacuum", "My robot vacuum, taken apart on the floor"],
+  ["climbing", "Climbing with a belayer at the gym"],
+  ["bouldering", "Working through a bouldering problem"],
+  ["paddling", "Paddleboarding on a forest-lined river"],
+  ["balance", "Practicing a two-arm balance on a mat"],
+  ["workbench", "The vacuum on my workbench with a breadboard and multimeter"],
+];
+
+function Hobbies() {
+  const viewer = useRef(null);
+  const [index, select] = useState(0);
+  const move = (delta) =>
+    select((i) => (i + delta + photos.length) % photos.length);
+  const [file, description] = photos[index];
+  return (
+    <section className="shell section hobbies" id="hobbies">
+      <h2>Outside work</h2>
+      <p>
+        I climb, practice balance and get out on the water. At home, even the
+        robot vacuum ends up on my workbench.
+      </p>
+      <div className="gallery">
+        {photos.map(([name, caption], i) => (
+          <button
+            key={name}
+            onClick={() => {
+              select(i);
+              viewer.current.showModal();
+            }}
+            aria-label={"Enlarge photo of " + caption}
+          >
+            <img
+              src={"/images/" + name + ".jpg?v=2"}
+              loading="lazy"
+              alt={caption}
+            />
+          </button>
+        ))}
+      </div>
+      <dialog
+        className="viewer"
+        aria-label="Hobby photographs"
+        ref={viewer}
+        onClick={(e) => {
+          if (e.target === viewer.current) viewer.current.close();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}
+      >
+        <figure>
+          <img
+            src={"/images/" + file + ".jpg?v=2"}
+            alt={description}
+            loading="lazy"
+          />
+          <div className="controls">
+            <button aria-label="Previous photo" onClick={() => move(-1)}>
+              ←
+            </button>
+            <span aria-live="polite">
+              {index + 1} / {photos.length}
+            </span>
+            <button aria-label="Next photo" onClick={() => move(1)}>
+              →
+            </button>
+            <button
+              aria-label="Close photo"
+              onClick={() => viewer.current.close()}
+            >
+              ×
+            </button>
+          </div>
+        </figure>
+      </dialog>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -347,8 +430,14 @@ export default function App() {
               controlling the hand with an Arduino.
             </p>
             <p>
-              Away from work, I take appliances apart, write optical simulations
-              and spend time at the climbing gym.
+              My interest in curves started at AutoCanvas. I led the team that
+              built the road editor now known as{" "}
+              <a className="product" href={replimap}>
+                RepliMap <Arrow />
+              </a>
+              . I wrote its geometry engine in C#, working out how to join
+              curves smoothly and keep lanes at the right distance from the
+              road’s centerline.
             </p>
             <div className="links">
               <a href="https://doi.org/10.1109/SIET.2018.8693177">
@@ -360,6 +449,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        <Hobbies />
       </main>
       <footer className="shell">
         <b>Faizan Ali</b>

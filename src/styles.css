@@ -565,3 +565,83 @@ article a {
     transition: none !important;
   }
 }
+.product {
+  color: var(--blue);
+  gap: 2px;
+  font-weight: 550;
+}
+.product:hover {
+  text-decoration: underline;
+}
+.hobbies p {
+  margin: 18px 0 30px;
+  max-width: 630px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1.2vw, 18px);
+}
+.gallery button {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.gallery button:first-child,
+.gallery button:last-child {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+.gallery img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.gallery button:first-child img {
+  object-position: center 60%;
+}
+.gallery button:hover img {
+  transform: scale(1.035);
+}
+.viewer {
+  width: fit-content;
+  max-width: 93vw;
+  max-height: 95dvh;
+  border-radius: 12px;
+}
+.viewer img {
+  display: block;
+  max-width: 93vw;
+  max-height: 78dvh;
+  object-fit: contain;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  gap: 16px;
+  font: 500 13px var(--mono);
+}
+.controls button:last-child {
+  margin-left: auto;
+}
+@media (max-width: 700px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery button:first-child,
+  .gallery button:last-child {
+    aspect-ratio: 4/3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery button:hover img {
+    transform: none;
+  }
+}

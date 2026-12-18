@@ -5,7 +5,7 @@
 - `src/App.jsx` contains the project stories and career timeline.
 - `src/Arm.jsx` computes a two-link planar inverse kinematics solution for each point on a user-controlled SVG path. The drawing is illustrative.
 - `src/styles.css` sets the typography and responsive layout.
-- `public/images` contains the personal optics illustrations and logo.
+- `public/images` contains the personal optics illustrations and logo, along with six personal photographs from the hobby slides.
 
 Use Node 24, run `npm ci` and `npm run dev` to preview. Run `npm run build` to regenerate the tracked production files in the root. Commit both the source and build output. The GitHub Pages workflow publishes the static site on pushes to main.
 

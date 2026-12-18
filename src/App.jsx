@@ -389,9 +389,31 @@ export default function App() {
               math says it should be? That question ties together my work in
               metrology, computational geometry, programming and physics.
             </p>
-            <a className="cta" href="#work">
-              Explore my work <span>↓</span>
-            </a>
+            <div className="hero-actions">
+              <a className="cta" href="#work">
+                Explore my work <span>↓</span>
+              </a>
+              <a
+                className="cta download"
+                href="/assets/Faizan_Ali_CV.pdf"
+                download="Faizan_Ali_CV.pdf"
+              >
+                Download CV
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+                </svg>
+              </a>
+            </div>
           </div>
           <Arm />
         </section>
